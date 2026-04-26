@@ -16,9 +16,8 @@ public class SlackNotificationService {
     private final WebClient webClient;
     private final String webhookUrl;
 
-    public SlackNotificationService(WebClient.Builder webClientBuilder,
-                                    @Value("${k8agent.slack.webhook-url}") String webhookUrl) {
-        this.webClient = webClientBuilder.build();
+    public SlackNotificationService(@Value("${k8agent.slack.webhook-url}") String webhookUrl) {
+        this.webClient = WebClient.create();
         this.webhookUrl = webhookUrl;
     }
 

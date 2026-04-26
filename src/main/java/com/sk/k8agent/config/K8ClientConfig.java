@@ -12,9 +12,9 @@ import java.io.File;
 import java.io.IOException;
 
 @Configuration
-public class K8Client {
+public class K8ClientConfig {
 
-    private static final Logger log = LoggerFactory.getLogger(K8Client.class);
+    private static final Logger log = LoggerFactory.getLogger(K8ClientConfig.class);
 
     private static boolean isRunningInCluster() {
         return System.getenv(Config.ENV_SERVICE_HOST) != null

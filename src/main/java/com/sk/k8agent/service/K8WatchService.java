@@ -106,6 +106,7 @@ public class K8WatchService {
 
         String slackMsg = "*K8s Alert* — `%s/%s` container `%s` restarted *%d* times.\n\n*Analysis:*\n%s"
                 .formatted(namespace, podName, containerName, restartCount, analysis);
-        slackNotificationService.send(slackMsg);
+        log.info("Analysis Result is={}", slackMsg);
+      //  slackNotificationService.send(slackMsg);
     }
 }

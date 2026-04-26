@@ -1,16 +1,16 @@
+server:
+  port: 8081
+
 spring:
   application:
     name: k8-agent
-  ai:
-    anthropic:
-      api-key: ${ANTHROPIC_API_KEY}
-      chat:
-        options:
-          model: claude-opus-4-6
-          max-tokens: 512
 
 k8agent:
   job:
-    interval: 5m   # how often the pod watch job runs (e.g. 5m, 300000, PT5M)
+    interval: 5m        # how often the pod watch job runs (e.g. 5m, 300000, PT5M)
+  mcp:
+    url: ${MCP_URL:http://localhost:8080}
+    sse-endpoint: /sse
   slack:
-    webhook-url: ${SLACK_WEBHOOK_URL}
+    enabled: false
+    webhook-url: ${SLACK_WEBHOOK_URL:}
